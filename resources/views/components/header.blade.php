@@ -1,24 +1,32 @@
 {{--Cabeçalho--}}
 <header class="bg-white border-b-2 flex items-center justify-between p-4">
-    <div>
-        {{ config('app.name') }}
-    </div>
+    <a href="{{ route('habits.index') }}" class="habit-btn habit-shadow-lg bg-habit-orange px-2 py-1">
+        HT
+    </a>
 
     <div>
     
     @auth
-    <form action="{{ route('auth.logout') }}" method="POST">
-        @csrf
-        <button type="submit" class="bg-white p-2 border-2 hover:bg-gray-200 cursor-pointer">
-            Logout
-        </button>
+        <form class="inline" action="{{ route('auth.logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="p-2 bg-habit-orange habit-btn habit-shadow-lg cursor-pointer">
+                Logout
+            </button>
 
-    </form>
+        </form>
     @endauth
 
 
     @guest
-        <a href="{{ route('site.login') }}" class="bg-white p-2 border-2 hover:bg-gray-200">Login</a>
+        <div class="flex gap-3">
+            <a href="{{ route('site.login') }}" class="p-2 bg-habit-orange habit-btn habit-shadow-lg">
+                Logar
+            </a>
+    
+            <a href="{{ route('site.register') }}" class="p-2 habit-btn habit-shadow-lg">
+                Cadastrar
+            </a>
+        </div>
     @endguest
 
     </div>

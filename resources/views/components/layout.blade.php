@@ -10,7 +10,11 @@
 
         @vite('resources/css/app.css')
     </head>
-    <body class="bg-[#FFEDD6]">
+
+    <body class="bg-[#FFEDD6] min-h-screen flex flex-col justify-between">
+
+        {{-- Include the header component --}}
+        {{--@include('components.header')--}}
 
         {{-- Include the header component --}}
         {{--@include('components.header')--}}

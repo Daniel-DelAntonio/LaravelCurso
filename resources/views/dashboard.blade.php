@@ -5,7 +5,7 @@
             Pagina Inicial
         </h1>
         
-        <a href="{{ route('habits.create') }}" class="p-2 border-2 bg-white hover:bg-gray-200 font-bold">
+        <a href="{{ route('habits.create') }}" class="p-2 habit-shadow cursor-pointer bg-habit-orange hover:bg-orange-600 font-bold">
             Cadastrar Hábito
         </a>
 
@@ -50,10 +50,6 @@
                     <p>Você ainda não possui hábitos cadastrados.</p>
                 @endforelse
             </ul>
-
-            <a href="{{ route('habits.create') }}" class="bg-white text-black border-2 px-4 py-2 rounded hover:bg-gray-200 gap-2 mt-4 inline-block">
-                Adicionar Novo Hábito
-            </a>
         </div>
         
 
