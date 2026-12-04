@@ -17,13 +17,24 @@
 
             <ul class="flex flex-col gap-2">
                 @forelse ($habits as $item)
+
+                @php
+                    $wasCompleteToday = $item->habitLogs
+                    ->where('user_id', auth()->id())
+                    ->where('completed_at', \Carbon\Carbon::today()->toDateString())
+                    ->isNotEmpty();
+                @endphp
+
                     <li class="habit-shadow-lg p-2 bg-[#ffdaac]">
-                        <div class="flex gap-2 items-center">
-                            <input type="checkbox"  class="w-5 h-5" {{ $item->is_completed ? 'checked' : '' }} disabled>
+                        <form method="POST" action="{{ route('habits.toggle', $item->id) }}" class="flex gap-2 items-center" id="form-{{ $item->id }}">
+                            @csrf
+
+                            <input type="checkbox" onchange="document.getElementById('form-{{ $item->id }}').submit()" class="w-5 h-5" {{ $wasCompleteToday ? 'checked' : '' }} {{ $item->is_completed ? 'checked' : '' }}>
+
                             <p class="font-bold text-lg">
                                 {{ $item->name }}
                             </p>
-                        </div>
+                        </form>
                     </li>
 
                  @empty

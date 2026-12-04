@@ -26,7 +26,7 @@
                                 [{{ $item->habitLogs->count() }}]
                             </p>
 
-                            <a href="{{ route('habits.edit', $item) }}" class="bg-blue-500 text-white p-1 hover:bg-blue-700 cursor-pointer">
+                            <a href="{{ route('habits.edit', $item) }}" class="bg-white text-black p-1 hover:bg-blue-700 cursor-pointer">
                                 <x-icons.edit />
                             </a>
 
