@@ -17,5 +17,11 @@ class UserSeeder extends Seeder
             'email' => 'admin@gmail.com',
             'password' => '123456',
         ]);
+
+        User::create([
+            'name' => 'Usuario',
+            'email' => 'user@gmail.com',
+            'password' => '123456',
+        ]);
     }
 }

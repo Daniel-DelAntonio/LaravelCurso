@@ -9,15 +9,19 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
+use \Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class HabitController extends Controller
 {
+
+    use AuthorizesRequests;
+
     /**
      * Display a listing of the resource.
      */
     public function index(): View
     {
-        $habits = Auth::user()->habits;
+        $habits = Auth::user()->habits()->with('habitLogs')->get();
 
         return view('dashboard', compact('habits'));
     }
@@ -47,6 +51,8 @@ class HabitController extends Controller
      */
     public function edit(Habit $habit)
     {
+        $this->authorize('update', $habit);
+
         return view('habits.edit', compact('habit'));
     }
 
@@ -55,9 +61,7 @@ class HabitController extends Controller
      */
     public function update(Request $request, Habit $habit)
     {
-        if ($habit->user_id !== Auth::user()->id) {
-            abort(403, 'Ação não autorizada.');
-        }
+        $this->authorize('update', $habit);
 
         $habit->update($request->all());
 
@@ -69,9 +73,7 @@ class HabitController extends Controller
      */
     public function destroy(Habit $habit)
     {
-        if ($habit->user_id !== Auth::user()->id) {
-            abort(403, 'Ação não autorizada.');
-        }
+        $this->authorize('delete', $habit);
 
         $habit->delete();
 
@@ -87,9 +89,8 @@ class HabitController extends Controller
 
     public function toggle(Habit $habit)
     {
-        if ($habit->user_id !== Auth::user()->id) {
-            abort(403, 'Ação não autorizada.');
-        }
+        $this->authorize('toggle', $habit);
+
         // Pega a data atual
         $today = Carbon::today()->toDateString();
 
