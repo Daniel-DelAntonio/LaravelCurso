@@ -6,14 +6,13 @@ use App\Http\Requests\HabitRequest;
 use App\Models\Habit;
 use App\Models\HabitLog;
 use Carbon\Carbon;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
-use \Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class HabitController extends Controller
 {
-
     use AuthorizesRequests;
 
     /**
@@ -116,5 +115,21 @@ class HabitController extends Controller
 
         // Redireciona de volta para a página de hábitos com uma mensagem de sucesso
         return redirect()->route('habits.index')->with('success', $message);
+    }
+
+    public function history()
+    {
+        $selectedYear = Carbon::now()->year;
+
+        $startDate = Carbon::create($selectedYear, 1, 1)->toDateString();
+        $endDate = Carbon::create($selectedYear, 12, 31)->toDateString();
+
+        $habits = Auth::user()->habits()
+            ->with(['habitLogs' => function ($query) use ($startDate, $endDate) {
+                $query->whereBetween('completed_at', [$startDate, $endDate]);
+            }])
+            ->get();
+
+        return view('habits.history', compact('habits', 'selectedYear'));
     }
 }
