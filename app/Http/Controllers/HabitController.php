@@ -122,7 +122,7 @@ class HabitController extends Controller
         $selectedYear = Carbon::now()->year;
 
         $startDate = Carbon::create($selectedYear, 1, 1)->toDateString();
-        $endDate = Carbon::create($selectedYear, 12, 31)->toDateString();
+        $endDate = Carbon::create($selectedYear, 12, 31, 23, 59, 59)->toDateString();
 
         $habits = Auth::user()->habits()
             ->with(['habitLogs' => function ($query) use ($startDate, $endDate) {
