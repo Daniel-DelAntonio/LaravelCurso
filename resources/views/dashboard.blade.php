@@ -1,17 +1,10 @@
 <x-layout>
     <main class="max-w-5xl mx-auto py-10 min-h-[calc(100vh-160px)] px-4"> <!-- container mx-auto p-10 px-4 -->
 
+        {{-- NAVBAR --}}
         <x-navbar />
 
-
-        @session('success')
-            <div class="flex">
-                <p class="bg-green-100 border-2 border-green-500 block max-w-[350px] text-green-800 rounded mb-4 p-4 mt-4 ">
-                    {{ session('success') }}
-                </p>
-            </div>
-        @endsession
-
+        <div>
             <h2 class="text-lg mt-8 mb-2">
                 {{ date('d/m/Y') }}
             </h2>
@@ -43,7 +36,5 @@
             </div>
         </div>
         
-
-
     </main>
 </x-layout>

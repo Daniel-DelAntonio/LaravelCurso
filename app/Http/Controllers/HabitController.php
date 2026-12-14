@@ -76,7 +76,7 @@ class HabitController extends Controller
 
         $habit->delete();
 
-        return redirect()->route('habits.index')->with('success', 'Hábito removido com sucesso!');
+        return redirect()->route('habits.index')->with('warning', 'Hábito removido com sucesso!');
     }
 
     public function settings()
@@ -102,6 +102,7 @@ class HabitController extends Controller
         if ($log) {
             // Se o registro já existe, remove o registro do hábito para o dia atual
             $log->delete();
+            $alert = 'warning';
             $message = 'Hábito desmarcado';
         } else {
             // Se o registro não existe, cria um novo registro do hábito para o dia atual
@@ -110,11 +111,12 @@ class HabitController extends Controller
                 'habit_id' => $habit->id,
                 'completed_at' => $today,
             ]);
+            $alert = 'success';
             $message = 'Hábito concluído';
         }
 
         // Redireciona de volta para a página de hábitos com uma mensagem de sucesso
-        return redirect()->route('habits.index')->with('success', $message);
+        return redirect()->route('habits.index')->with($alert, $message);
     }
 
     public function history(?int $year = null): View

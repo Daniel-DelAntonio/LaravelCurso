@@ -16,7 +16,7 @@
         @vite('resources/css/app.css')
     </head>
 
-    <body class="bg-[#FFEDD6] font-mono">
+    <body class="bg-[#FFEDD6] font-mono relative">
 
         {{-- Include the header component --}}
         {{--@include('components.header')--}}
@@ -31,6 +31,11 @@
         {{-- Include the footer component --}}
         {{--@include('components.footer')--}}
         <x-footer />
+
+        {{-- TOAST --}}
+        <x-toast />
+
+        <script type="module" src="{{ Vite::asset('resources/js/toast.js') }}"></script>
 
     </body>
 </html>
