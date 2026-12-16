@@ -10,7 +10,7 @@
                 Habit Tracker
             </p>
         </div>
-        <div>
+        <div class="flex gap-4 items-center">
         
             @auth
                 <form class="inline" action="{{ route('auth.logout') }}" method="POST">
@@ -20,6 +20,7 @@
                     </button>
                 </form>
             @endauth
+
             @guest
                 <div class="flex gap-3">
                     <a href="{{ route('site.login') }}" class="p-2 bg-habit-orange habit-btn habit-shadow-lg">
@@ -31,6 +32,10 @@
                     </a>
                 </div>
             @endguest
+
+            <a class="habit-btn habit-shadow-lg p-2" href="https://github.com/Daniel-DelAntonio/LaravelCurso" target="_blank">
+                <x-icons.github />
+            </a>
         </div>
         
     </div>

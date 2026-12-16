@@ -1,15 +1,16 @@
 <x-layout>
-    <main class="max-w-5xl mx-auto py-10 min-h-[calc(100vh-160px)] px-4"> <!-- container mx-auto p-10 px-4 -->
+    <main class="max-w-5xl mx-auto py-10 px-4 min-h-[80vh] w-full"> <!-- container mx-auto p-10 px-4 -->
 
         {{-- NAVBAR --}}
         <x-navbar />
 
-        <div>
-            <h2 class="text-lg mt-8 mb-2">
-                {{ date('d/m/Y') }}
-            </h2>
+        <div class="flex flex-col gap-4 items-start">
 
-            <ul class="flex flex-col gap-2">
+            <x-title>
+                {{ \Carbon\Carbon::now()->locale('pt_BR')->translatedFormat('l, d \d\e F') }}
+            </x-title>
+
+            <ul class="flex flex-col gap-2 w-full">
                 @forelse ($habits as $item)
 
                     <li class="habit-shadow-lg p-2 bg-[#ffdaac]">
@@ -28,10 +29,10 @@
                     <p>Você ainda não possui hábitos cadastrados.</p>
                 @endforelse
             </ul>
-            <br>
+
             <div>
                 <a href="{{ route('habits.create') }}" class="p-2 habit-shadow-lg habit-button bg-habit-orange hover:bg-orange-600 font-bold">
-                    Cadastrar Hábito
+                    + Adicionar
                 </a>
             </div>
         </div>

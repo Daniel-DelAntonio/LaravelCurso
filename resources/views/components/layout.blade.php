@@ -16,10 +16,7 @@
         @vite('resources/css/app.css')
     </head>
 
-    <body class="bg-[#FFEDD6] font-mono relative">
-
-        {{-- Include the header component --}}
-        {{--@include('components.header')--}}
+    <body class="bg-[#FFEDD6] font-mono relative habit-bg min-h-screen flex flex-col justify-between">
 
         {{-- Include the header component --}}
         {{--@include('components.header')--}}

@@ -1,8 +1,12 @@
 <x-layout>
-    <main class="max-w-5xl mx-auto py-10 min-h-[calc(100vh-160px)] px-4"> <!-- container mx-auto p-10 px-4 -->
+    <main class="max-w-5xl mx-auto py-10 px-4 min-h-[80vh] w-full"> <!-- container mx-auto p-10 px-4 -->
 
         {{-- NAVBAR--}}
         <x-navbar />
+        
+        <x-title>
+            Histórico
+        </x-title>
         
         {{-- YEAR SELECTION --}}
         <div class='my-4'>
