@@ -13,7 +13,7 @@ Sistema simples e eficiente de acompanhamento de hábitos diários desenvolvido 
 - **Blade Templates** (Componentização e Dynamic Components)
 - **Tailwind CSS** `^4.0` (`@tailwindcss/vite`)
 - **Vite** `^8.0`
-- **SQLite** (banco padrão configurado no `.env.example`)
+- **MySQL**
 - **Pest** (`^5.3`) e **Laravel Pint** (`^1.27`) para testes e padronização de código
 
 ---
